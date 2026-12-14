@@ -1,0 +1,38 @@
+# smolino Bluetooth LE (contracts BL0 and BL1, docs/decisions/0009): read after sdkconfig.defaults
+# by amoled216-m3 and amoled216-ble-dev (platformio.ini cmake_extra_args lists both), so
+# everything else is the product build's. Since BL1 the product links the BT stack: scripts/check.sh
+# K8 checks these security values in the built sdkconfig.h (compare_image.py I6) and keeps
+# Wi-Fi out of the link (check_no_lgpl.py L3).
+# The generated sdkconfig.<env> files keep a value they already have over these defaults:
+# after changing a line here, change it in both generated files too (BL0, 0009 §3.1).
+# Option names: components/bt/Kconfig and components/bt/host/nimble/Kconfig.in of
+# framework-espidf 4.50505.0 (IDF v5.5.5).
+
+# Bluetooth LE only, NimBLE host, this board is a peripheral with one connection
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=y
+CONFIG_BT_NIMBLE_ROLE_BROADCASTER=y
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+
+# Security: LE Secure Connections only (no legacy pairing), bonds kept in NVS. Refused in the
+# pairing exchange itself, before any key is made or stored (nimble/host/src/ble_sm.c):
+#   SM_LEGACY=n   a pairing request without the SC bit (ble_sm_verify_auth_requirements, :1941-1944)
+#   SM_LVL=3      a pairing request without MITM, i.e. Just Works (:1949; Kconfig.in:158-167, 3 = mode 1 level 4)
+#   SM_SC_ONLY=1  no SC bit or a key shorter than 16 bytes (:2042-2052); attributes that need
+#                 security need an authenticated 16-byte key (ble_att_svr.c:397-405)
+CONFIG_BT_NIMBLE_SECURITY_ENABLE=y
+CONFIG_BT_NIMBLE_SM_SC=y
+CONFIG_BT_NIMBLE_SM_LEGACY=n
+CONFIG_BT_NIMBLE_SM_LVL=3
+CONFIG_BT_NIMBLE_SM_SC_ONLY=1
+CONFIG_BT_NIMBLE_NVS_PERSIST=y
+CONFIG_BT_NIMBLE_MAX_BONDS=3
+
+# Host memory from PSRAM, to leave internal RAM to the display and sound (measured in BL0)
+CONFIG_BT_NIMBLE_MEM_ALLOC_MODE_EXTERNAL=y
+
+# The console shares the USB serial line protocol: errors only
+CONFIG_BT_NIMBLE_LOG_LEVEL_ERROR=y

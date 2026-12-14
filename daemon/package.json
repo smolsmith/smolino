@@ -1,0 +1,33 @@
+{
+  "name": "smolino-daemon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "smolino PC bridge: Claude Code status hooks -> session tracker -> USB serial heartbeat",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "imports": {
+    "#extras": {
+      "smolino-pro": "./src/pro/entry.ts",
+      "default": "./src/extras-none.ts"
+    }
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "start:pro": "node --conditions=smolino-pro src/main.ts",
+    "pet": "node --conditions=smolino-pro src/pro/cli.ts pet",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:pro": "node --conditions=smolino-pro --test \"test/*.test.ts\" \"test/pro/*.test.ts\""
+  },
+  "dependencies": {
+    "@jsquash/webp": "1.5.0",
+    "@stoprocent/noble": "2.8.0",
+    "esptool-js": "0.7.1",
+    "pngjs": "7.0.0",
+    "serialport": "13.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "//": "Type check only (no emit). Node >= 26 runs the .ts files directly by stripping types, so only erasable syntax is allowed (no enum, namespace, parameter properties). typescript is not installed yet (user decision 2026-11-09).",
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "types": ["node"]
+  },
+  "include": ["src", "test"]
+}

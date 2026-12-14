@@ -1,0 +1,7 @@
+{
+  "name": "smolino_pmu_core",
+  "version": "0.1.0",
+  "description": "AXP2101 access policy for smolino: register allowlist, the single write path, ADC decoding. No Arduino dependency so it can be unit-tested on the host (env native-test).",
+  "frameworks": "*",
+  "platforms": "*"
+}

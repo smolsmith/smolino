@@ -1,0 +1,57 @@
+{
+  "_how_to_use": [
+    "smolino status hooks (M4; contract H, 2026-11-16: 15 events). Paste into the USER settings file (CLAUDE_CONFIG_DIR/settings.json, here ~/.claude-my/settings.json), never into the project .claude/settings.json. The app's Claude Code page does the same without pasting.",
+    "Replace <NODE> with an absolute path to Node >= 26 and <SMOLINO> with the absolute repo path.",
+    "Where an event already exists in the user file (for example another tool's hooks): APPEND the object inside each array to that event's existing array. Do not add a second \"hooks\" key or a second key for the same event (duplicate JSON keys overwrite each other).",
+    "Status hooks: async true, no onFailure; the script always exits 0 and prints nothing. Policy hooks (onFailure: block) stay only in the project file.",
+    "PermissionRequest is observed only: the script prints nothing, so it reports no decision, and an async hook cannot decide anyway. Claude Code's own permission prompt is unchanged.",
+    "Rollback: delete the objects whose command contains daemon/src/hook.ts."
+  ],
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" SessionStart", "async": true, "timeout": 5 } ] }
+    ],
+    "UserPromptSubmit": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" UserPromptSubmit", "async": true, "timeout": 5 } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" PreToolUse", "async": true, "timeout": 5 } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" PostToolUse", "async": true, "timeout": 5 } ] }
+    ],
+    "PostToolUseFailure": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" PostToolUseFailure", "async": true, "timeout": 5 } ] }
+    ],
+    "PermissionRequest": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" PermissionRequest", "async": true, "timeout": 5 } ] }
+    ],
+    "Notification": [
+      { "matcher": "permission_prompt|idle_prompt|elicitation_dialog|agent_needs_input", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" Notification", "async": true, "timeout": 5 } ] }
+    ],
+    "Elicitation": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" Elicitation", "async": true, "timeout": 5 } ] }
+    ],
+    "SubagentStart": [
+      { "matcher": ".+", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" SubagentStart", "async": true, "timeout": 5 } ] }
+    ],
+    "SubagentStop": [
+      { "matcher": ".+", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" SubagentStop", "async": true, "timeout": 5 } ] }
+    ],
+    "PreCompact": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" PreCompact", "async": true, "timeout": 5 } ] }
+    ],
+    "PostCompact": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" PostCompact", "async": true, "timeout": 5 } ] }
+    ],
+    "Stop": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" Stop", "async": true, "timeout": 5 } ] }
+    ],
+    "StopFailure": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" StopFailure", "async": true, "timeout": 5 } ] }
+    ],
+    "SessionEnd": [
+      { "matcher": "", "hooks": [ { "type": "command", "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/hook.ts\" SessionEnd", "async": true, "timeout": 5 } ] }
+    ]
+  }
+}

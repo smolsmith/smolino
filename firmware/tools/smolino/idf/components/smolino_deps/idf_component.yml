@@ -1,0 +1,8 @@
+# smolino amoled216-idf registry dependencies (contract L stage B, docs/decisions/0008).
+# joltwallet/littlefs 1.22.3 is the build the Arduino libs 3.3.12 carry
+# (framework-arduinoespressif32-esp32s3-libs versions.txt: joltwallet__littlefs: 1.22.3),
+# so the stored pets and sounds mount unchanged. License: MIT wrapper, littlefs
+# BSD-3-Clause; checked from the downloaded LICENSE files (LICENSE_AUDIT.md).
+dependencies:
+  idf: "==5.5.5"
+  joltwallet/littlefs: "==1.22.3"

@@ -1,0 +1,14 @@
+{
+  "_how_to_use": [
+    "smolino statusline (M5). Paste the \"statusLine\" key into the USER settings file (CLAUDE_CONFIG_DIR/settings.json, here ~/.claude-my/settings.json) at the top level, next to \"hooks\". Never into the project .claude/settings.json.",
+    "Replace <NODE> with an absolute path to Node >= 26 and <SMOLINO> with the absolute repo path (same values as the status hooks in user-settings.snippet.json).",
+    "The user file has no \"statusLine\" key today (checked read-only 2026-11-10). If one exists by then, do not add a second key: replace it only if you want to drop the old status line.",
+    "Effect: Claude Code shows \"5h 24% · 7d 41%\" in its status line row and hides most footer hints (esc to interrupt, ? for shortcuts). The status line stays blank in a folder you have not trusted, and before the first API response of a session (no rate_limits yet). It does not run in claude -p (C11, Claude Code 2.1.321).",
+    "The script prints its text first and exits 0 by itself within 300 ms; with the daemon off only the board stops updating.",
+    "Rollback: delete the \"statusLine\" key."
+  ],
+  "statusLine": {
+    "type": "command",
+    "command": "\"<NODE>\" \"<SMOLINO>/daemon/src/statusline.ts\""
+  }
+}

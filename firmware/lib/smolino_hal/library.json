@@ -1,0 +1,7 @@
+{
+  "name": "smolino_hal",
+  "version": "0.1.0",
+  "description": "smolino hardware abstraction for Waveshare ESP32-S3-Touch-AMOLED-2.16 (display, input, touch, I2C). PMU is intentionally absent until its register allowlist is approved.",
+  "frameworks": ["espidf"],
+  "platforms": "espressif32"
+}

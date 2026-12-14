@@ -1,0 +1,191 @@
+{
+  "name": "smolino-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "smolino menu-bar app: runs the smolino daemon and shows its state (P4)",
+  "type": "module",
+  "main": "dist/main/index.mjs",
+  "imports": {
+    "#app-extras": {
+      "smolino-pro": "./src/main/pro/entry.ts",
+      "default": "./src/main/extras-none.ts"
+    },
+    "#page-extras": {
+      "smolino-pro": "./src/renderer/pro/extras.tsx",
+      "default": "./src/renderer/extras-none.tsx"
+    }
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "vite build && npm run build:main",
+    "build:main": "vite build -c vite.main.config.ts --mode main && vite build -c vite.main.config.ts --mode hook && vite build -c vite.main.config.ts --mode statusline",
+    "build:pro": "vite build --mode pro && vite build -c vite.main.config.ts --mode main-pro && vite build -c vite.main.config.ts --mode hook && vite build -c vite.main.config.ts --mode statusline",
+    "start": "npm run build && electron .",
+    "build:pro:sandbox": "vite build --mode pro && vite build -c vite.main.config.ts --mode main-pro-sandbox && vite build -c vite.main.config.ts --mode hook && vite build -c vite.main.config.ts --mode statusline",
+    "start:pro": "npm run build:pro:sandbox && electron .",
+    "check": "npm run build && SMOLINO_APP_CHECK=1 electron .",
+    "check:pro": "npm run build:pro && SMOLINO_APP_CHECK=1 electron .",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:pro": "node --conditions=smolino-pro --test \"test/*.test.ts\" \"test/pro/*.test.ts\"",
+    "fw-manifest": "node tools/fw-manifest.mjs",
+    "fw-manifest:pro": "node tools/fw-manifest.mjs --pro",
+    "dist:mac": "npm run build && electron-builder --mac dir --arm64",
+    "dist:mac:pro": "npm run build:pro && electron-builder --config electron-builder.pro.mjs --mac dir --arm64",
+    "dist:mac:pro:sandbox": "npm run build:pro:sandbox && SMOLINO_PRO_SANDBOX=1 electron-builder --config electron-builder.pro.mjs --mac dir --arm64",
+    "check:package": "node tools/check-package.mjs",
+    "check:package:pro": "node tools/check-package.mjs --pro",
+    "check:package:pro:sandbox": "node tools/check-package.mjs --pro --allow-sandbox release-pro-sandbox/mac-arm64/Smolino.app"
+  },
+  "dependencies": {
+    "@jsquash/webp": "1.5.0",
+    "@stoprocent/noble": "2.8.0",
+    "esptool-js": "0.7.1",
+    "pngjs": "7.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "serialport": "13.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.0",
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0",
+    "vite": "8.3.8"
+  },
+  "build": {
+    "appId": "dev.smolino.app",
+    "productName": "Smolino - free",
+    "directories": {
+      "output": "release"
+    },
+    "npmRebuild": false,
+    "files": [
+      "package.json",
+      "dist/main/**",
+      "!dist/main/smolino-*.mjs",
+      "dist/renderer/**",
+      "src/preload/index.cjs",
+      "assets/trayTemplate*.png",
+      "!node_modules/@stoprocent/noble{,/**}",
+      "!node_modules/@jsquash/webp{,/**}",
+      "!node_modules/pngjs{,/**}",
+      "!node_modules/wasm-feature-detect{,/**}",
+      "!node_modules/@stoprocent/bluetooth-hci-socket{,/**}",
+      "!node_modules/@types/w3c-web-usb{,/**}",
+      "!node_modules/@yarnpkg/lockfile{,/**}",
+      "!node_modules/ansi-styles{,/**}",
+      "!node_modules/async{,/**}",
+      "!node_modules/braces{,/**}",
+      "!node_modules/call-bind{,/**}",
+      "!node_modules/call-bind-apply-helpers{,/**}",
+      "!node_modules/call-bound{,/**}",
+      "!node_modules/chalk{,/**}",
+      "!node_modules/ci-info{,/**}",
+      "!node_modules/color-convert{,/**}",
+      "!node_modules/color-name{,/**}",
+      "!node_modules/cross-spawn{,/**}",
+      "!node_modules/define-data-property{,/**}",
+      "!node_modules/dunder-proto{,/**}",
+      "!node_modules/es-define-property{,/**}",
+      "!node_modules/es-errors{,/**}",
+      "!node_modules/es-object-atoms{,/**}",
+      "!node_modules/fill-range{,/**}",
+      "!node_modules/find-yarn-workspace-root{,/**}",
+      "!node_modules/fs-extra{,/**}",
+      "!node_modules/function-bind{,/**}",
+      "!node_modules/get-intrinsic{,/**}",
+      "!node_modules/get-proto{,/**}",
+      "!node_modules/gopd{,/**}",
+      "!node_modules/graceful-fs{,/**}",
+      "!node_modules/has-flag{,/**}",
+      "!node_modules/has-property-descriptors{,/**}",
+      "!node_modules/has-symbols{,/**}",
+      "!node_modules/hasown{,/**}",
+      "!node_modules/is-docker{,/**}",
+      "!node_modules/is-number{,/**}",
+      "!node_modules/is-wsl{,/**}",
+      "!node_modules/isarray{,/**}",
+      "!node_modules/isexe{,/**}",
+      "!node_modules/json-stable-stringify{,/**}",
+      "!node_modules/jsonfile{,/**}",
+      "!node_modules/jsonify{,/**}",
+      "!node_modules/klaw-sync{,/**}",
+      "!node_modules/math-intrinsics{,/**}",
+      "!node_modules/micromatch{,/**}",
+      "!node_modules/minimist{,/**}",
+      "!node_modules/object-keys{,/**}",
+      "!node_modules/open{,/**}",
+      "!node_modules/patch-package{,/**}",
+      "!node_modules/path-key{,/**}",
+      "!node_modules/picomatch{,/**}",
+      "!node_modules/semver{,/**}",
+      "!node_modules/set-function-length{,/**}",
+      "!node_modules/shebang-command{,/**}",
+      "!node_modules/shebang-regex{,/**}",
+      "!node_modules/slash{,/**}",
+      "!node_modules/supports-color{,/**}",
+      "!node_modules/tmp{,/**}",
+      "!node_modules/to-regex-range{,/**}",
+      "!node_modules/universalify{,/**}",
+      "!node_modules/usb{,/**}",
+      "!node_modules/which{,/**}",
+      "!node_modules/yaml{,/**}",
+      "!node_modules/@serialport/bindings-cpp{,/**}",
+      "!node_modules/@serialport/parser-byte-length{,/**}",
+      "!node_modules/@serialport/parser-cctalk{,/**}",
+      "!node_modules/@serialport/parser-delimiter{,/**}",
+      "!node_modules/@serialport/parser-inter-byte-timeout{,/**}",
+      "!node_modules/@serialport/parser-packet-length{,/**}",
+      "!node_modules/@serialport/parser-readline{,/**}",
+      "!node_modules/@serialport/parser-ready{,/**}",
+      "!node_modules/@serialport/parser-regex{,/**}",
+      "!node_modules/@serialport/parser-slip-encoder{,/**}",
+      "!node_modules/@serialport/parser-spacepacket{,/**}",
+      "!node_modules/@serialport/stream{,/**}"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/main",
+        "to": ".",
+        "filter": [
+          "smolino-hook.mjs",
+          "smolino-statusline.mjs"
+        ]
+      },
+      {
+        "from": "dist/firmware",
+        "to": "firmware",
+        "filter": [
+          "manifest.json",
+          "firmware.bin",
+          "bootloader.bin",
+          "partitions.bin",
+          "boot_app0.bin"
+        ]
+      }
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "identity": "-",
+      "icon": "resources/mac/icon-free.icns",
+      "hardenedRuntime": false,
+      "category": "public.app-category.developer-tools"
+    },
+    "electronFuses": {
+      "runAsNode": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "grantFileProtocolExtraPrivileges": true
+    }
+  }
+}

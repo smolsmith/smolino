@@ -1,0 +1,6 @@
+node_modules/
+.pio/
+dist/
+release/
+.DS_Store
+.vscode/
