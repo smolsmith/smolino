@@ -35,6 +35,7 @@
     "dist:mac:pro": "npm run build:pro && electron-builder --config electron-builder.pro.mjs --mac dir --arm64",
     "dist:mac:pro:sandbox": "npm run build:pro:sandbox && SMOLINO_PRO_SANDBOX=1 electron-builder --config electron-builder.pro.mjs --mac dir --arm64",
     "check:package": "node tools/check-package.mjs",
+    "dist:release": "node tools/make-release.mjs",
     "check:package:pro": "node tools/check-package.mjs --pro",
     "check:package:pro:sandbox": "node tools/check-package.mjs --pro --allow-sandbox release-pro-sandbox/mac-arm64/Smolino.app"
   },
@@ -54,7 +55,7 @@
     "vite": "8.3.8"
   },
   "build": {
-    "appId": "dev.smolino.app",
+    "appId": "app.smolino.free",
     "productName": "Smolino - free",
     "directories": {
       "output": "release"
@@ -152,6 +153,10 @@
           "smolino-hook.mjs",
           "smolino-statusline.mjs"
         ]
+      },
+      {
+        "from": "resources/THIRD_PARTY_NOTICES.txt",
+        "to": "THIRD_PARTY_NOTICES.txt"
       },
       {
         "from": "dist/firmware",

@@ -61,7 +61,9 @@ either expressed or implied, of the FreeBSD Project.
 
 The build also fetches packages that are not in this repository (npm packages in
 `app/package-lock.json` and `daemon/package-lock.json`, ESP-IDF and the toolchain through
-PlatformIO); each comes with its own license.
+PlatformIO); each comes with its own license. The notices for the released app and firmware,
+with everything they contain from these packages, are in
+[app/resources/THIRD_PARTY_NOTICES.txt](app/resources/THIRD_PARTY_NOTICES.txt).
 
 ## Artwork (not under the MIT license)
 

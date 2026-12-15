@@ -15,10 +15,8 @@ the bridge between them. [한국어](README.ko.md)
 > Smolino is an independent project. It is not made, endorsed or supported by Anthropic.
 > "Claude" and "Claude Code" are Anthropic's names, used here only to say what Smolino works with.
 
-> **Status: pre-release.** There is no download yet. Releases (the app and the firmware) will
-> be published on this repository's Releases page. The app is not signed with an Apple
-> Developer ID, so macOS will not open it at first; how to open it will be written here with
-> the first release.
+> **Download**: the app (`Smolino-free-<version>-arm64.dmg`) and the board firmware are on
+> this repository's [Releases](https://github.com/smolsmith/smolino/releases) page.
 
 ## What it does
 
@@ -38,12 +36,13 @@ Its code is not in this repository.
 ## What you need
 
 - A **Waveshare ESP32-S3-Touch-AMOLED-2.16** board (ESP32-S3, 16 MB flash, 8 MB PSRAM)
-- A Mac with Apple silicon
+- A Mac with Apple silicon, macOS 13 or later
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 
 ## Getting started
 
-1. Put **Smolino - free.app** in your **Applications** folder and open it. It lives in the menu bar.
+1. Open the `.dmg` and drag **Smolino - free** to **Applications**. Open it from Applications;
+   it lives in the menu bar (no window opens).
 2. Connect the board with USB-C.
 3. **Firmware → First Install…** writes Smolino to the board. A backup of the whole board is
    saved first by default, and **Restore…** can put it back later.
@@ -51,6 +50,23 @@ Its code is not in this repository.
    settings. You see the change before anything is written, a backup of the settings file is
    kept, and other tools' hooks are left alone. **Remove…** takes them out again.
 5. Start a Claude Code session and watch the board.
+
+### Opening the app the first time
+
+The app is not signed with an Apple Developer ID or notarized, so the first time macOS refuses
+to open it. To open it anyway:
+
+1. Open **Smolino - free** once. macOS says it cannot check the app; click **Done**
+   (not **Move to Trash**).
+2. Open **System Settings → Privacy & Security**, scroll down to **Security**, and click
+   **Open Anyway** next to "Smolino - free" was blocked. Confirm with your password.
+3. Open the app again and click **Open Anyway**. From then on it opens normally.
+
+The `SHA256SUMS.txt` on the release page lets you check that your download is the one published:
+`shasum -a 256 Smolino-free-*.dmg`.
+
+To update, download the new `.dmg` and drag the app to Applications again (replace it).
+The app does not update itself.
 
 ## How it works
 
@@ -114,4 +130,7 @@ The package is written to `app/release/`. Its **First Install…** writes the fi
   by Anthropic, under the MIT license ([firmware/LICENSE](firmware/LICENSE)), except the "bufo"
   GIFs in `firmware/characters/bufo/` (third-party artwork, see that license).
 - **The sprout character and the pictures made from it are not under the MIT license.**
-- Third-party code and other notices: [NOTICE.md](NOTICE.md).
+- Third-party code and other notices: [NOTICE.md](NOTICE.md). The notices for the released app
+  and firmware (all the software inside them) are in
+  [app/resources/THIRD_PARTY_NOTICES.txt](app/resources/THIRD_PARTY_NOTICES.txt), also inside the
+  app (`Smolino - free.app/Contents/Resources/`), next to it in the `.dmg` and in the firmware zip.

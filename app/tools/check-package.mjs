@@ -41,6 +41,16 @@
 //      the other paid self-check runs get a license file in their temporary home (the app trusts
 //      the file, decision "honest user level"), built for the edition's environment and this
 //      version, so they ask Polar nothing. Free: no gate in the state
+// Contract RL1 (first free release, 0012 §4-7):
+//   T10a free: Resources holds THIRD_PARTY_NOTICES.txt, equal to resources/THIRD_PARTY_NOTICES.txt
+//      (with T5e, T5f); it names Electron and its two notice files
+//   T10b free: every npm package shipped (app.asar and app.asar.unpacked, nested ones too) is
+//      named in its component list (PART A and B, before "PART C.": the license texts would let a
+//      common word such as "debug" or "ms" pass without an entry, 2026-12-14 review). The renderer bundle's React packages ship in node_modules as well (measured
+//      2026-12-14), so they are counted here
+//   T10c free: it names none of the paid packages (PRO_PACKAGES) and none of the Bluetooth, PHY or
+//      coexistence blobs (the free firmware links none, K8 --no-bt)
+//   The paid edition has no notices file yet (its release contract): T10 is not run for it.
 // The self-check runs are in Korean (lang.json in their temporary home, contract I18N): T8 and
 // T9 compare Korean page text.
 // Prints one line per check and exits 1 when any fails.
@@ -173,7 +183,7 @@ const plist = readFileSync(join(bundle, "Contents", "Info.plist"), "utf8");
 const LANGS_MAC = ["en", "ko", "ja", "zh_CN"];
 // Contract F1: each edition's own bundle id and name (both apps can be installed side by side).
 const plistKey = (k) => new RegExp(`<key>${k}</key>\\s*<string>([^<]*)</string>`).exec(plist)?.[1] ?? "";
-check("T5p", plistKey("CFBundleIdentifier") === BUILD.appId && plistKey("CFBundleName") === NAME && BUILD.appId === (PRO ? "dev.smolino.pro" : "dev.smolino.app")
+check("T5p", plistKey("CFBundleIdentifier") === BUILD.appId && plistKey("CFBundleName") === NAME && BUILD.appId === (PRO ? "dev.smolino.pro" : "app.smolino.free")
   && BUILD.mac.icon === ICON,
   `bundle id ${plistKey("CFBundleIdentifier")}, name ${plistKey("CFBundleName")}, icon ${BUILD.mac.icon}`);
 if (PRO) {
@@ -211,6 +221,8 @@ const wantRes = [
   // The app icon (assets/brand/make_icons.py -> resources/mac/icon.icns, package.json mac.icon);
   // electron-builder puts it here as icon.icns in place of Electron's own electron.icns.
   "icon.icns", "LICENSE.electron.txt", "LICENSES.chromium.html",
+  // Contract RL1: the free edition's third-party notices (T10).
+  ...(PRO ? [] : ["THIRD_PARTY_NOTICES.txt"]),
   // Contract I18N: the Bluetooth permission text per language (T5n), paid edition only.
   ...(PRO ? LANGS_MAC.map((l) => `${l}.lproj/InfoPlist.strings`) : []),
 ].sort();
@@ -223,12 +235,29 @@ const pairs = [
   ...FW.map((f) => [`firmware/${f}`, join(APP_DIR, "dist", PRO ? "firmware-pro" : "firmware", f)]),
   ...(PRO ? LANGS_MAC.map((l) => [`${l}.lproj/InfoPlist.strings`, join(APP_DIR, "resources", "mac-pro", `${l}.lproj`, "InfoPlist.strings")]) : []),
   ["icon.icns", join(APP_DIR, BUILD.mac.icon)],
+  ...(PRO ? [] : [["THIRD_PARTY_NOTICES.txt", join(APP_DIR, "resources", "THIRD_PARTY_NOTICES.txt")]]),
 ];
 // Contract F1: the edition's own firmware build in Resources.
 const bundledEnv = (() => { try { return JSON.parse(readFileSync(join(RES, "firmware", "manifest.json"), "utf8")).env; } catch { return null; } })();
 check("T5q", bundledEnv === (PRO ? "amoled216-m3-pro" : "amoled216-m3"), `the bundled firmware is the ${PRO ? "paid" : "free"} build: env ${bundledEnv}`);
 const differ = pairs.filter(([r, s]) => { try { return sha(readFileSync(join(RES, r))) !== sha(readFileSync(s)); } catch { return true; } }).map(([r]) => r);
 check("T5f", differ.length === 0, `each copied file equals its source: ${differ.join(", ") || "ok"}`);
+// ---- T10 notices (contract RL1) ------------------------------------------------------------------
+if (!PRO) {
+  const notices = (() => { try { return readFileSync(join(RES, "THIRD_PARTY_NOTICES.txt"), "utf8"); } catch { return ""; } })();
+  check("T10a", notices.length > 0 && /^Electron \d/m.test(notices) && notices.includes("LICENSE.electron.txt") && notices.includes("LICENSES.chromium.html"),
+    `free edition: THIRD_PARTY_NOTICES.txt in Resources (${notices.length} bytes), Electron and its two notice files named`);
+  const unpackedNames = unpacked.filter((f) => f.endsWith("/package.json")).map((f) => {
+    try { return JSON.parse(readFileSync(join(RES, f), "utf8")).name; } catch { return null; }
+  }).filter((n) => typeof n === "string" && /^(@[\w.-]+\/)?[\w.-]+$/.test(n));
+  const names = [...new Set([...[...shipped.values()].map((j) => j.name), ...unpackedNames])].sort();
+  const listed = notices.split(/^PART C\./m)[0];
+  const unnamed = names.filter((n) => !new RegExp(`(^|[\\s(,])${n.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}(?=[\\s),]|$)`, "m").test(listed));
+  check("T10b", names.length > 0 && listed.length < notices.length && unnamed.length === 0, `every shipped npm package (${names.length}) is named in the notices' component list: ${unnamed.join(", ") || "ok"}`);
+  const PAID_ONLY = [...PRO_PACKAGES, "libbt", "libbtdm_app", "libbtbb", "libphy", "libcoexist", "NimBLE", "noble"];
+  const paidNamed = PAID_ONLY.filter((n) => notices.includes(n));
+  check("T10c", paidNamed.length === 0, `the free notices name no paid package and no Bluetooth/PHY/coexistence blob: ${paidNamed.join(", ") || "ok"}`);
+}
 // Every file outside app.asar too: the scripts, sprout, the firmware images, the unpacked binaries.
 const outside = [...resFiles, ...unpacked];
 const scriptHome = outside.filter((f) => hasHome(readFileSync(join(RES, f))));

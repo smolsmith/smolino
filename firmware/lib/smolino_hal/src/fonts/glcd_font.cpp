@@ -4,8 +4,8 @@
 //
 // TFT_eSPI license.txt: the Adafruit_GFX parts are under the BSD licence below,
 // Bodmer's original code under the FreeBSD licence. This glyph table is the Adafruit_GFX
-// one, so the Adafruit BSD text below applies; it goes into smolino's third-party
-// notices for the product (contract L stage C, LICENSE_AUDIT.md B2; not written yet).
+// one, so the Adafruit BSD text below applies; it is in the free edition's third-party
+// notices, app/resources/THIRD_PARTY_NOTICES.txt (contract RL1, LICENSE_AUDIT.md B2).
 //
 //   Software License Agreement (BSD License)
 //   Copyright (c) 2012 Adafruit Industries.  All rights reserved.

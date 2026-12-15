@@ -15,9 +15,8 @@ Claude 한도를 얼마나 썼는지 보여 줘요.
 > Smolino는 독립 프로젝트예요. Anthropic이 만들거나 보증하거나 지원하지 않아요.
 > "Claude", "Claude Code"는 Anthropic의 이름이고, Smolino가 무엇과 함께 쓰이는지 말하려고만 써요.
 
-> **상태: 출시 전.** 아직 내려받을 파일이 없어요. 릴리스(앱과 펌웨어)는 이 저장소의
-> Releases 페이지에 올라와요. 앱은 Apple Developer ID로 서명하지 않아서 macOS가 처음에는
-> 열지 않아요. 여는 방법은 첫 릴리스 때 여기에 적어요.
+> **내려받기**: 앱(`Smolino-free-<버전>-arm64.dmg`)과 보드 펌웨어는 이 저장소의
+> [Releases](https://github.com/smolsmith/smolino/releases) 페이지에 있어요.
 
 ## 하는 일
 
@@ -37,12 +36,13 @@ Claude 한도를 얼마나 썼는지 보여 줘요.
 ## 필요한 것
 
 - **Waveshare ESP32-S3-Touch-AMOLED-2.16** 보드(ESP32-S3, 플래시 16 MB, PSRAM 8 MB)
-- Apple silicon Mac
+- Apple silicon Mac, macOS 13 이상
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
 
 ## 시작하기
 
-1. **Smolino - free.app**을 **응용 프로그램** 폴더에 넣고 열어요. 메뉴 막대에 있어요.
+1. `.dmg`를 열고 **Smolino - free**를 **Applications**(응용 프로그램)로 끌어다 놓아요. 응용
+   프로그램 폴더에서 열어요. 메뉴 막대에 있어요(창은 뜨지 않아요).
 2. 보드를 USB-C로 연결해요.
 3. **펌웨어 → 처음 설치…**가 보드에 Smolino를 써요. 기본으로 보드 전체를 먼저 백업하고,
    나중에 **되돌리기…**로 되돌릴 수 있어요.
@@ -50,6 +50,23 @@ Claude 한도를 얼마나 썼는지 보여 줘요.
    전에 바뀌는 내용을 보여 주고, 설정 파일 백업을 남기고, 다른 도구의 훅은 건드리지 않아요.
    **제거…**로 다시 뺄 수 있어요.
 5. Claude Code 세션을 시작하고 보드를 보세요.
+
+### 처음 열 때
+
+앱은 Apple Developer ID로 서명하거나 공증하지 않았어요. 그래서 처음에는 macOS가 열지 않아요.
+그래도 열려면:
+
+1. **Smolino - free**를 한 번 열어요. macOS가 앱을 확인할 수 없다고 하면 **완료**를 눌러요
+   (**휴지통으로 이동**이 아니에요).
+2. **시스템 설정 → 개인정보 보호 및 보안**을 열고 아래 **보안**에서 "Smolino - free"이(가)
+   차단되었다는 줄 옆의 **그래도 열기**를 눌러요. 암호로 확인해요.
+3. 앱을 다시 열고 **그래도 열기**를 눌러요. 그다음부터는 그냥 열려요.
+
+릴리스 페이지의 `SHA256SUMS.txt`로 내려받은 파일이 올린 파일과 같은지 확인할 수 있어요:
+`shasum -a 256 Smolino-free-*.dmg`.
+
+업데이트는 새 `.dmg`를 받아 앱을 응용 프로그램 폴더에 다시 끌어다 놓아요(바꾸기). 앱이 스스로
+업데이트하지는 않아요.
 
 ## 동작 방식
 
@@ -113,4 +130,6 @@ npm run dist:mac
   바탕으로 해요(MIT, [firmware/LICENSE](firmware/LICENSE)). 다만 `firmware/characters/bufo/`의
   "bufo" GIF는 제3자 그림이라 MIT가 아니에요(같은 파일 참고).
 - **새싹 캐릭터와 그것으로 만든 그림은 MIT 라이선스가 아니에요.**
-- 제3자 코드와 그 밖의 고지: [NOTICE.md](NOTICE.md).
+- 제3자 코드와 그 밖의 고지: [NOTICE.md](NOTICE.md). 릴리스한 앱과 펌웨어의 고지(그 안에 든
+  모든 소프트웨어)는 [app/resources/THIRD_PARTY_NOTICES.txt](app/resources/THIRD_PARTY_NOTICES.txt)에
+  있고, 앱 안(`Smolino - free.app/Contents/Resources/`), `.dmg`의 앱 옆, 펌웨어 zip에도 있어요.

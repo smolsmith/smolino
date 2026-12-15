@@ -1,8 +1,10 @@
 // smolino sounds — everything about sound that needs no hardware, plain C++
 // (no Arduino), host-tested in test/test_app_logic:
 //   clips        the samples of each sound: the four built-in sounds from
-//                builtin/sounds_pcm.h (2026-12-07, Pixabay files, see
-//                assets/sounds/builtin/make_builtin.py), the test tone computed here
+//                builtin/sounds_pcm.h, the test tone computed here. The release
+//                firmware's sounds_pcm.h holds licensed sound files (2026-12-07, Pixabay);
+//                the public source tree's holds computed tones in their place
+//                (docs/decisions/0012 §4-6 D2)
 //   SoundPolicy  which clip a scene change plays, and when it stays silent
 //   volume       the button steps, and the `snd` settings line
 // Contract S (S2 minimal 2026-11-16: the test tone; S3 2026-11-16: the rest).

@@ -3,8 +3,8 @@
 // sends the panel the same bytes in the same order.
 //
 // Facts taken from GFX Library for Arduino 1.6.5 (BSD-2-Clause style, Copyright (c) 2012
-// Adafruit Industries; the notice goes into smolino's third-party notices, contract L
-// stage C, not written yet), files under
+// Adafruit Industries; the notice is in the free edition's third-party notices,
+// app/resources/THIRD_PARTY_NOTICES.txt, contract RL1), files under
 // .pio/libdeps/*/GFX Library for Arduino/src/:
 //   bus      databus/Arduino_ESP32QSPI.h:9-21, .cpp:11-118: SPI2_HOST, 40 MHz, mode 0, DMA
 //            auto, max transfer 1024 * 16 + 8 bytes, command 8 bits + address 24 bits,
